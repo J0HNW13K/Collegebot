@@ -1,0 +1,37 @@
+#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+
+// Convert input to lowercase
+void toLowerCase(char *text) {
+    for (int i = 0; text[i]; i++) {
+        text[i] = tolower(text[i]);
+    }
+}
+
+int main() {
+    char message[100];
+
+    printf("C-Assistant: Hello! I'm your chatbot.\n");
+    printf("C-Assistant: Type something (type 'exit' to quit).\n");
+
+    while (1) {
+        printf("You: ");
+        fgets(message, sizeof(message), stdin);
+        message[strcspn(message, "\n")] = 0;  // Remove newline
+        toLowerCase(message);
+
+        if (strcmp(message, "exit") == 0) {
+            printf("C-Assistant: Goodbye!\n");
+            break;
+        } else if (strcmp(message, "hello") == 0) {
+            printf("C-Assistant: Hi there! How can I help?\n");
+        } else if (strcmp(message, "help") == 0) {
+            printf("C-Assistant: You can say 'hello', ask for 'help', or type 'exit' to quit.\n");
+        } else {
+            printf("C-Assistant: I'm not sure how to respond to that.\n");
+        }
+    }
+
+    return 0;
+}
